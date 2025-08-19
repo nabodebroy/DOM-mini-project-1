@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0px;
+        font-family: sans-serif;
+      }
+      h1 {
+        text-align: center;
+        padding: 30px 0px;
+      }
+      .faqMid {
+        width: 90%;
+        margin: auto;
+        margin-bottom: 50px;
+      }
+      .faqItems {
+        border: 1px solid #ccc;
+        margin-top: 20px;
+      }
+      .faqItems h3 {
+        padding: 15px;
+        background-color: yellowgreen;
+        position: relative;
+        cursor: pointer;
+      }
+      .faqItems h3 span {
+        position: absolute;
+        right: 15px;
+      }
+      .faqItems p {
+        font-size: 18px;
+        line-height: 30px;
+        padding: 10px;
+        display: none;
+      }
+
+      .showAnswer {
+        display: block !important;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <h1>Frequently Asked Questions</h1>
+    <div class="faqMid">
+      <div class="faqItems">
+        <h3>1. What is the DOM? <span>+</span></h3>
+        <p>
+          DOM stands for Document Object Model. It is a programming interface
+          for web documents. It represents the structure of an HTML or XML
+          document as a tree of objects (nodes), which can be accessed and
+          manipulated using JavaScript.
+        </p>
+      </div>
+
+      <div class="faqItems">
+        <h3>2. How can you select an element in the DOM? <span>+</span></h3>
+        <p>
+          document.getElementById("id") document.
+          <br />getElementsByClassName("class") <br />
+          document.getElementsByTagName("tag") <br />
+          document.querySelector("selector") <br />
+          document.querySelectorAll("selector") <br />
+        </p>
+      </div>
+
+      <div class="faqItems">
+        <h3>
+          3. What is the difference between innerHTML, innerText, and
+          textContent? <span>+</span>
+        </h3>
+        <p>
+          innerHTML → returns/sets HTML inside an element. <br />
+          innerText → returns/sets visible text (ignores hidden elements)<br />
+          textContent → returns/sets all text, including hidden ones. <br />
+        </p>
+      </div>
+      <div class="faqItems">
+        <h3>
+          4. How do you create and add a new element in the DOM? <span>+</span>
+        </h3>
+        <p>
+          let newDiv = document.createElement("div");<br />
+          newDiv.textContent = "Hello World!";<br />
+          document.body.appendChild(newDiv);<br />
+        </p>
+      </div>
+      <div class="faqItems">
+        <h3>5. How do you remove an element from the DOM? <span>+</span></h3>
+        <p>
+          let element = document.getElementById("myDiv"); <br />
+          element.remove();<br />
+        </p>
+      </div>
+      <div class="faqItems">
+        <h3>
+          6. What is the difference between appendChild() and append()?
+          <span>+</span>
+        </h3>
+        <p>
+          appendChild() → can only append a node (one element). <br />append() →
+          can append multiple nodes or text. <br />
+          Example: <br />
+
+          parent.appendChild(newDiv); // one element only <br />
+          parent.append(newDiv, "Text"); // multiple allowed
+        </p>
+      </div>
+      <div class="faqItems">
+        <h3>
+          7. How can you change the CSS style of an element with DOM?
+          <span>+</span>
+        </h3>
+        <p>document.getElementById("box").style.backgroundColor = "red";</p>
+      </div>
+      <div class="faqItems">
+        <h3>
+          8. How do you add an event listener to a DOM element?
+          <span>+</span>
+        </h3>
+        <p>
+          let btn = document.getElementById("myBtn"); <br />
+          btn.addEventListener("click", function() { alert("Button Clicked!");
+          });
+        </p>
+      </div>
+
+      <div class="faqItems">
+        <h3>
+          9. What is the difference between window.onload and DOMContentLoaded?
+          <span>+</span>
+        </h3>
+        <p>
+          window.onload → Fires when the whole page (including images, CSS,
+          etc.) is fully loaded. <br />
+          DOMContentLoaded → Fires when only the HTML is fully parsed, without
+          waiting for images or styles. <br />
+          document.addEventListener("DOMContentLoaded", () => {
+          console.log("HTML Loaded"); });
+        </p>
+      </div>
+
+      <div class="faqItems">
+        <h3>
+          10. How do you traverse the DOM (go from one node to another)?
+          <span>+</span>
+        </h3>
+        <p>
+          parentNode → go up <br />
+          children / firstElementChild / lastElementChild → go down <br />
+          nextElementSibling / previousElementSibling → go sideways <br />
+          Example: <br />
+          let parent = element.parentNode; <br />
+          let firstChild = parent.firstElementChild; <br />
+          let next = element.nextElementSibling; <br>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      let allQuestionAnswer = document.querySelectorAll(".faqItems h3");
+
+      //   console.log(allQuestionAnswer);
+      allQuestionAnswer.forEach((item, Currentindex) => {
+        item.addEventListener("click", () => {
+          //   console.log(item);
+          allQuestionAnswer.forEach((heading, i) => {
+            if (Currentindex != i) {
+              //   console.log(heading, i);
+              heading.lastElementChild.innerHTML = "+";
+              heading.nextElementSibling.classList.remove("showAnswer");
+            }
+          });
+
+          // current question show | hide
+          if (item.lastElementChild.innerHTML == "+") {
+            item.lastElementChild.innerHTML = "-";
+          } else {
+            item.lastElementChild.innerHTML = "+";
+          }
+          // current question answer show | hide
+          item.nextElementSibling.classList.toggle("showAnswer");
+        });
+      });
+    </script>
+  </body>
+</html>
